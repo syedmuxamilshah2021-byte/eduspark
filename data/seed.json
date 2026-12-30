@@ -1,14 +1,192 @@
 {
   "courses": [
-    {"id": "full-stack-web", "title": "Full Stack Web Development", "category": "Development", "level": "Beginner", "emoji": "💻", "price": 0, "hours": 24, "instructor": "Usman Tariq", "instructorRole": "Senior Software Engineer", "rating": 4.8, "students": 3240, "summary": "Build real websites with HTML, CSS, JavaScript, Node.js and Express from zero.", "lessons": ["Welcome & setup (VS Code, Node)", "HTML structure & semantic tags", "CSS layouts with Flexbox and Grid", "JavaScript basics", "DOM & events", "Fetch API & JSON", "Node.js & Express server", "REST API design", "Saving data", "Deploy your project"]},
-    {"id": "react-basics", "title": "React JS from Scratch", "category": "Development", "level": "Intermediate", "emoji": "⚛️", "price": 4999, "hours": 16, "instructor": "Ayesha Rehman", "instructorRole": "Frontend Lead", "rating": 4.7, "students": 1875, "summary": "Components, hooks, routing and state management with hands-on projects.", "lessons": ["Why React?", "JSX & components", "Props and state", "useEffect & data fetching", "Forms in React", "React Router", "Context API", "Final project: movie app"]},
-    {"id": "ui-ux-figma", "title": "UI/UX Design with Figma", "category": "Design", "level": "Beginner", "emoji": "🎨", "price": 3999, "hours": 12, "instructor": "Hira Shah", "instructorRole": "Product Designer", "rating": 4.9, "students": 2110, "summary": "Design beautiful app and web interfaces and build clickable prototypes.", "lessons": ["Design thinking", "Figma basics", "Typography & colour", "Layouts & grids", "Components & auto layout", "Prototyping", "Portfolio case study"]},
-    {"id": "digital-marketing", "title": "Digital Marketing Masterclass", "category": "Marketing", "level": "Beginner", "emoji": "📈", "price": 2999, "hours": 10, "instructor": "Kamran Akhtar", "instructorRole": "Growth Marketer", "rating": 4.6, "students": 2890, "summary": "SEO, social media, Meta ads and Google ads to grow any business online.", "lessons": ["Marketing funnel", "SEO fundamentals", "Content strategy", "Facebook & Instagram ads", "Google Ads", "Email marketing", "Analytics & reporting"]},
-    {"id": "python-data", "title": "Python for Data Analysis", "category": "Data", "level": "Intermediate", "emoji": "🐍", "price": 5499, "hours": 18, "instructor": "Dr. Saad Javed", "instructorRole": "Data Scientist", "rating": 4.8, "students": 1460, "summary": "Clean, analyse and visualise data with Python, pandas and charts.", "lessons": ["Python refresher", "NumPy basics", "pandas DataFrames", "Cleaning data", "Grouping & aggregation", "Charts with matplotlib", "Mini project: sales report"]},
-    {"id": "freelancing", "title": "Freelancing on Fiverr & Upwork", "category": "Business", "level": "Beginner", "emoji": "💼", "price": 0, "hours": 6, "instructor": "Maryam Aslam", "instructorRole": "Top Rated Freelancer", "rating": 4.7, "students": 5120, "summary": "Create a winning profile, write proposals and get your first clients.", "lessons": ["Choosing your skill", "Profile that sells", "Gig / proposal writing", "Pricing your work", "Client communication", "Getting paid in Pakistan"]}
+    {
+      "id": "full-stack-web",
+      "title": "Full Stack Web Development",
+      "category": "Development",
+      "level": "Beginner",
+      "price": 0,
+      "hours": 24,
+      "instructor": "Usman Tariq",
+      "instructorRole": "Senior Software Engineer",
+      "rating": 4.8,
+      "students": 3240,
+      "summary": "Build real websites with HTML, CSS, JavaScript, Node.js and Express from zero.",
+      "lessons": [
+        "Welcome & setup (VS Code, Node)",
+        "HTML structure & semantic tags",
+        "CSS layouts with Flexbox and Grid",
+        "JavaScript basics",
+        "DOM & events",
+        "Fetch API & JSON",
+        "Node.js & Express server",
+        "REST API design",
+        "Saving data",
+        "Deploy your project"
+      ],
+      "image": "1555066931-4365d14bab8c",
+      "instructorInitials": "UT",
+      "outcomes": [
+        "Build and deploy a full website",
+        "Write a REST API with Node.js",
+        "Store and load data",
+        "Use Git and GitHub"
+      ]
+    },
+    {
+      "id": "react-basics",
+      "title": "React JS from Scratch",
+      "category": "Development",
+      "level": "Intermediate",
+      "price": 4999,
+      "hours": 16,
+      "instructor": "Ayesha Rehman",
+      "instructorRole": "Frontend Lead",
+      "rating": 4.7,
+      "students": 1875,
+      "summary": "Components, hooks, routing and state management with hands-on projects.",
+      "lessons": [
+        "Why React?",
+        "JSX & components",
+        "Props and state",
+        "useEffect & data fetching",
+        "Forms in React",
+        "React Router",
+        "Context API",
+        "Final project: movie app"
+      ],
+      "image": "1633356122544-f134324a6cee",
+      "instructorInitials": "AR",
+      "outcomes": [
+        "Build reusable components",
+        "Manage state with hooks",
+        "Add routing to an app",
+        "Ship a complete React project"
+      ]
+    },
+    {
+      "id": "ui-ux-figma",
+      "title": "UI/UX Design with Figma",
+      "category": "Design",
+      "level": "Beginner",
+      "price": 3999,
+      "hours": 12,
+      "instructor": "Hira Shah",
+      "instructorRole": "Product Designer",
+      "rating": 4.9,
+      "students": 2110,
+      "summary": "Design beautiful app and web interfaces and build clickable prototypes.",
+      "lessons": [
+        "Design thinking",
+        "Figma basics",
+        "Typography & colour",
+        "Layouts & grids",
+        "Components & auto layout",
+        "Prototyping",
+        "Portfolio case study"
+      ],
+      "image": "1522542550221-31fd19575a2d",
+      "instructorInitials": "HS",
+      "outcomes": [
+        "Design clean app screens",
+        "Use auto layout and components",
+        "Build clickable prototypes",
+        "Present a portfolio case study"
+      ]
+    },
+    {
+      "id": "digital-marketing",
+      "title": "Digital Marketing Masterclass",
+      "category": "Marketing",
+      "level": "Beginner",
+      "price": 2999,
+      "hours": 10,
+      "instructor": "Kamran Akhtar",
+      "instructorRole": "Growth Marketer",
+      "rating": 4.6,
+      "students": 2890,
+      "summary": "SEO, social media, Meta ads and Google ads to grow any business online.",
+      "lessons": [
+        "Marketing funnel",
+        "SEO fundamentals",
+        "Content strategy",
+        "Facebook & Instagram ads",
+        "Google Ads",
+        "Email marketing",
+        "Analytics & reporting"
+      ],
+      "image": "1542744095-291d1f67b221",
+      "instructorInitials": "KA",
+      "outcomes": [
+        "Plan a marketing funnel",
+        "Run Meta and Google ads",
+        "Improve SEO rankings",
+        "Read analytics reports"
+      ]
+    },
+    {
+      "id": "python-data",
+      "title": "Python for Data Analysis",
+      "category": "Data",
+      "level": "Intermediate",
+      "price": 5499,
+      "hours": 18,
+      "instructor": "Dr. Saad Javed",
+      "instructorRole": "Data Scientist",
+      "rating": 4.8,
+      "students": 1460,
+      "summary": "Clean, analyse and visualise data with Python, pandas and charts.",
+      "lessons": [
+        "Python refresher",
+        "NumPy basics",
+        "pandas DataFrames",
+        "Cleaning data",
+        "Grouping & aggregation",
+        "Charts with matplotlib",
+        "Mini project: sales report"
+      ],
+      "image": "1551288049-bebda4e38f71",
+      "instructorInitials": "SJ",
+      "outcomes": [
+        "Clean messy data with pandas",
+        "Summarise data with groupby",
+        "Create clear charts",
+        "Build a sales report"
+      ]
+    },
+    {
+      "id": "freelancing",
+      "title": "Freelancing on Fiverr & Upwork",
+      "category": "Business",
+      "level": "Beginner",
+      "price": 0,
+      "hours": 6,
+      "instructor": "Maryam Aslam",
+      "instructorRole": "Top Rated Freelancer",
+      "rating": 4.7,
+      "students": 5120,
+      "summary": "Create a winning profile, write proposals and get your first clients.",
+      "lessons": [
+        "Choosing your skill",
+        "Profile that sells",
+        "Gig / proposal writing",
+        "Pricing your work",
+        "Client communication",
+        "Getting paid in Pakistan"
+      ],
+      "image": "1515378791036-0648a3ef77b2",
+      "instructorInitials": "MA",
+      "outcomes": [
+        "Create a winning profile",
+        "Write proposals that get replies",
+        "Price your services",
+        "Get paid safely in Pakistan"
+      ]
+    }
   ],
   "users": [],
   "sessions": [],
   "enrollments": [],
-  "messages": []
+  "messages": [],
+  "subscribers": []
 }
