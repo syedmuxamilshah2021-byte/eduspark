@@ -1,18 +1,22 @@
 /* EduSpark Academy - page logic */
 (function () {
-  const { api, store, toast, esc, money, param, handleForm, fmtDate, statCards, auth } = window.App;
+  const { api, store, toast, esc, money, param, handleForm, fmtDate, statCards, auth, img, icon, stars } = window.App;
   const price = (p) => (p === 0 ? 'Free' : money(p));
 
   function courseCard(c) {
     return `
       <a class="card card-hover course-card" href="course?id=${encodeURIComponent(c.id)}">
-        <div class="card-media">${c.emoji}</div>
-        <span class="badge">${esc(c.category)}</span> <span class="badge badge-gray">${esc(c.level)}</span>
-        <h3 style="margin-top:10px">${esc(c.title)}</h3>
-        <p class="muted" style="font-size:.9rem">${esc(c.summary)}</p>
-        <p class="muted" style="font-size:.85rem;margin:0">👤 ${esc(c.instructor)} · ${c.lessonCount} lessons · ${c.hours} hrs</p>
+        <div class="card-media">
+          <img src="${img(c.image, 700)}" alt="${esc(c.title)}" loading="lazy">
+          <span class="tag badge badge-dark">${esc(c.category)}</span>
+          ${c.price === 0 ? '<span class="tag-right badge badge-accent">Free</span>' : ''}
+        </div>
+        <div class="meta"><span>${icon('play')} ${c.lessonCount} lessons</span><span>${icon('clock')} ${c.hours} hrs</span><span>${icon('target')} ${esc(c.level)}</span></div>
+        <h3>${esc(c.title)}</h3>
+        <p class="muted course-sum">${esc(c.summary)}</p>
+        <div class="person"><span class="avatar">${esc(c.instructorInitials || '')}</span><div><strong>${esc(c.instructor)}</strong><span>${esc(c.instructorRole || '')}</span></div></div>
         <div class="card-row">
-          <span class="rating">★ ${c.rating} <span class="muted">(${c.students.toLocaleString()})</span></span>
+          <span class="rating">${stars(Math.round(c.rating))} ${c.rating} <span class="muted">(${c.students.toLocaleString()})</span></span>
           <span class="price">${price(c.price)}</span>
         </div>
       </a>`;
@@ -20,6 +24,9 @@
 
   async function initHome() {
     const grid = document.getElementById('topCourses');
+    handleForm(document.getElementById('heroSearch'), async (d) => {
+      location.href = './courses' + (d.q ? '?q=' + encodeURIComponent(d.q) : '');
+    });
     try {
       const list = await api.get('/api/courses');
       grid.innerHTML = list.sort((a, b) => b.students - a.students).slice(0, 3).map(courseCard).join('');
@@ -35,6 +42,8 @@
       const cats = await api.get('/api/categories');
       cat.innerHTML += cats.map((c) => `<option>${esc(c)}</option>`).join('');
     } catch (e) { /* ignore */ }
+    if (param('category')) cat.value = param('category');
+    if (param('q')) q.value = param('q');
     let t;
     async function load() {
       try {
@@ -63,11 +72,16 @@
     }
     document.title = course.title + ' | EduSpark Academy';
     document.getElementById('courseTitle').textContent = course.title;
+    document.getElementById('crumbName').textContent = course.title;
+    document.getElementById('courseHeader').style.backgroundImage = `url('${img(course.image, 1800)}')`;
     document.getElementById('courseSub').textContent = `${course.category} · ${course.level} · by ${course.instructor}`;
     info.innerHTML = `
-      <div class="card-media" style="height:220px;font-size:6rem">${course.emoji}</div>
+      <div class="car-hero"><img src="${img(course.image, 1300)}" alt="${esc(course.title)}"></div>
+      <div class="card" style="margin-top:24px">
       <h2>${esc(course.title)}</h2>
-      <p class="muted">${esc(course.summary)}</p>
+      <p class="lead">${esc(course.summary)}</p>
+      <h3 style="margin-top:20px">What you'll learn</h3>
+      <ul class="list-check outcomes">${(course.outcomes || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
       <div class="grid grid-3" style="margin:18px 0">
         <div><strong>${course.lessonCount}</strong><br><span class="muted">Lessons</span></div>
         <div><strong>${course.hours} hours</strong><br><span class="muted">Total content</span></div>
@@ -76,7 +90,8 @@
       <h3>Curriculum</h3>
       <ol class="curriculum">${course.lessons.map((l) => `<li>${esc(l)}</li>`).join('')}</ol>
       <h3 style="margin-top:22px">Your instructor</h3>
-      <p><strong>${esc(course.instructor)}</strong><br><span class="muted">${esc(course.instructorRole)}</span></p>`;
+      <div class="person"><span class="avatar">${esc(course.instructorInitials || '')}</span><div><strong>${esc(course.instructor)}</strong><span>${esc(course.instructorRole)}</span></div></div>
+      </div>`;
 
     let enrolled = false;
     if (auth.loggedIn()) {
@@ -111,6 +126,27 @@
     });
   }
 
+  async function initInstructors() {
+    const grid = document.getElementById('instructorsGrid');
+    try {
+      const list = await api.get('/api/courses');
+      const by = {};
+      list.forEach((c) => {
+        const k = c.instructor;
+        by[k] = by[k] || { name: k, role: c.instructorRole, initials: c.instructorInitials, courses: [], students: 0, rating: 0 };
+        by[k].courses.push(c); by[k].students += c.students; by[k].rating = Math.max(by[k].rating, c.rating);
+      });
+      grid.innerHTML = Object.values(by).map((p) => `
+        <div class="card instructor">
+          <span class="avatar big">${esc(p.initials)}</span>
+          <h3>${esc(p.name)}</h3>
+          <p class="muted" style="margin:0 0 12px">${esc(p.role)}</p>
+          <div class="meta" style="justify-content:center"><span>${icon('users')} ${p.students.toLocaleString()} students</span><span>${icon('star')} ${p.rating}</span></div>
+          <div class="tags" style="justify-content:center">${p.courses.map((c) => `<a class="badge" href="course?id=${encodeURIComponent(c.id)}">${esc(c.title)}</a>`).join('')}</div>
+        </div>`).join('');
+    } catch (e) { grid.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+  }
+
   async function initDashboard() {
     if (!auth.require()) return;
     const list = document.getElementById('myCourses');
@@ -124,7 +160,7 @@
         <div class="card my-course" data-course="${esc(c.id)}">
           <div class="card-row" style="margin-top:0;flex-wrap:wrap">
             <div style="display:flex;gap:14px;align-items:center">
-              <div class="icon-box" style="margin:0">${c.emoji}</div>
+              <img class="dash-thumb" src="${img(c.image, 200)}" alt="">
               <div><h3 style="margin:0">${esc(c.title)}</h3><span class="muted" style="font-size:.88rem">Enrolled ${fmtDate(m.enrolledAt)} · ${m.completed.length}/${c.lessonCount} lessons</span></div>
             </div>
             ${m.progress === 100 ? '<span class="badge badge-green">🏅 Certificate earned</span>' : `<strong>${m.progress}%</strong>`}
@@ -183,7 +219,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const inits = { index: initHome, courses: initCourses, course: initCourse, dashboard: initDashboard };
+    const inits = { index: initHome, courses: initCourses, course: initCourse, dashboard: initDashboard, instructors: initInstructors };
     const fn = inits[document.body.dataset.page];
     if (fn) fn();
   });
